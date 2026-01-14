@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRONOS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{
+width:100%;
+height:100%;
+background:#000;
+color:#eaeaea;
+font-family:'Inter',sans-serif;
+overflow:hidden;
+cursor:none;
+}
+
+:root{
+--danger:#ff3b3b;
+--line:#141414;
+}
+
+/* CURSOR */
+.cursor{
+position:fixed;
+width:18px;height:18px;
+border:1px solid rgba(255,255,255,.4);
+border-radius:50%;
+pointer-events:none;
+transform:translate(-50%,-50%);
+z-index:999;
+transition:.07s;
+}
+
+/* NOISE */
+.noise{
+position:fixed;
+inset:0;
+background:url("https://grainy-gradients.vercel.app/noise.svg");
+opacity:.06;
+pointer-events:none;
+z-index:1;
+}
+
+/* BREATH */
+@keyframes breathe{
+0%,100%{transform:scale(1)}
+50%{transform:scale(1.015)}
+}
+
+.center{
+position:relative;
+z-index:2;
+height:100%;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:40px;
+animation:breathe 8s infinite;
+}
+
+h1{
+font-size:clamp(3.8rem,8vw,7.5rem);
+font-weight:900;
+letter-spacing:-3px;
+}
+
+p{
+margin-top:30px;
+font-size:1.25rem;
+opacity:.85;
+min-height:70px;
+}
+
+strong{color:var(--danger)}
+
+.enter{
+margin-top:70px;
+padding:20px 55px;
+background:none;
+border:1px solid var(--line);
+color:#fff;
+font-size:.7rem;
+letter-spacing:5px;
+cursor:pointer;
+transition:.3s;
+}
+
+.enter:hover{
+border-color:var(--danger);
+transform:translateY(-6px);
+}
+
+/* LOADING */
+.loading{
+position:fixed;
+inset:0;
+background:#000;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+z-index:10;
+opacity:0;
+pointer-events:none;
+transition:1s;
+}
+
+.loading.show{
+opacity:1;
+pointer-events:all;
+}
+
+.bar{
+width:320px;
+height:3px;
+background:#111;
+overflow:hidden;
+margin-top:30px;
+}
+
+.bar span{
+display:block;
+height:100%;
+width:0%;
+background:var(--danger);
+animation:load 6s linear forwards;
+}
+
+@keyframes load{
+to{width:100%}
+}
+
+.loading p{
+font-size:.75rem;
+letter-spacing:4px;
+opacity:.7;
+margin-top:20px;
+}
+
+/* WHISPER */
+.whisper{
+position:fixed;
+bottom:90px;
+left:50%;
+transform:translateX(-50%);
+font-size:.7rem;
+letter-spacing:4px;
+opacity:0;
+transition:1.5s;
+z-index:3;
+}
+
+/* HUD */
+.hud{
+position:fixed;
+bottom:30px;
+right:30px;
+font-size:.6rem;
+letter-spacing:3px;
+opacity:.5;
+z-index:3;
+}
+</style>
+</head>
+
+<body>
+
+<div class="noise"></div>
+<div class="cursor" id="cursor"></div>
+
+<div class="center" id="intro">
+<h1>CRONOS</h1>
+<p id="text"></p>
+<button class="enter" id="enter">ENTRAR</button>
+</div>
+
+<div class="loading" id="loading">
+<p>CARREGANDO LINHA DO TEMPO</p>
+<div class="bar"><span></span></div>
+</div>
+
+<div class="whisper" id="whisper">ELE ESTÁ OBSERVANDO</div>
+<div class="hud">TEMPO INSTÁVEL</div>
+
+<!-- 🔊 ÁUDIO LOCAL -->
+<audio id="music" preload="auto" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* CURSOR */
+const cursor = document.getElementById("cursor");
+document.addEventListener("mousemove", e=>{
+cursor.style.left=e.clientX+"px";
+cursor.style.top=e.clientY+"px";
+});
+
+/* TEXTO DINÂMICO */
+const texts=[
+"Um mundo onde suas escolhas não podem ser apagadas.",
+"O tempo não esquece.",
+"Você não deveria estar aqui.",
+"Nada foi resetado.",
+"Ele lembra."
+];
+let t=0,i=0;
+const el=document.getElementById("text");
+
+function type(){
+if(i<texts[t].length){
+el.innerHTML+=texts[t].charAt(i);
+i++;
+setTimeout(type,45);
+}else{
+setTimeout(()=>{
+el.innerHTML="";
+i=0;
+t=(t+1)%texts.length;
+type();
+},3500);
+}
+}
+type();
+
+/* SOM + TRANSIÇÃO */
+const btn=document.getElementById("enter");
+const music=document.getElementById("music");
+const loading=document.getElementById("loading");
+const intro=document.getElementById("intro");
+
+btn.addEventListener("click", async ()=>{
+try{
+music.volume=0.06;
+await music.play();
+}catch(e){}
+
+intro.style.opacity=0;
+
+setTimeout(()=>{
+loading.classList.add("show");
+},800);
+
+/* REDIRECT FINAL */
+setTimeout(()=>{
+window.location.href="cronos.html";
+},7500);
+});
+
+/* EVENTOS ASSUSTADORES */
+const whisper=document.getElementById("whisper");
+
+setInterval(()=>{
+if(Math.random()<0.25){
+whisper.style.opacity=1;
+setTimeout(()=>whisper.style.opacity=0,2500);
+}
+if(Math.random()<0.2){
+document.body.style.filter="brightness(1.05)";
+setTimeout(()=>document.body.style.filter="none",120);
+}
+},8000);
+</script>
+
+</body>
+</html>

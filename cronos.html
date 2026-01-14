@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cronos SMP</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{
+width:100%;
+background:#000;
+color:#fff;
+font-family:'Inter',sans-serif;
+overflow-x:hidden;
+}
+
+:root{
+--danger:#ff3b3b;
+--muted:#a0a0a0;
+--line:#111;
+}
+
+/* ===== VIDEO BACKGROUND ===== */
+.video-bg{
+position:fixed;
+inset:0;
+z-index:-3;
+overflow:hidden;
+}
+.video-bg video{
+width:100%;
+height:100%;
+object-fit:cover;
+filter:brightness(.22) contrast(1.15) saturate(1.1);
+}
+
+/* ===== CINEMATIC OVERLAYS ===== */
+.vignette{
+position:fixed;
+inset:0;
+background:radial-gradient(circle at center, transparent 40%, rgba(0,0,0,.85) 85%);
+pointer-events:none;
+z-index:-2;
+}
+
+.noise{
+position:fixed;
+inset:0;
+background:url("https://grainy-gradients.vercel.app/noise.svg");
+opacity:.07;
+pointer-events:none;
+z-index:-1;
+}
+
+.scanlines{
+position:fixed;
+inset:0;
+background:linear-gradient(transparent 96%, rgba(255,255,255,.04) 98%);
+opacity:.12;
+pointer-events:none;
+animation:scan 7s linear infinite;
+z-index:-1;
+}
+@keyframes scan{
+0%{transform:translateY(0)}
+100%{transform:translateY(100%)}
+}
+
+/* ===== HERO ===== */
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:40px;
+}
+.hero h1{
+font-size:clamp(4.2rem,9vw,8.5rem);
+font-weight:900;
+letter-spacing:-6px;
+text-shadow:0 0 60px rgba(255,0,0,.18);
+}
+.hero p{
+margin-top:30px;
+font-size:1.35rem;
+color:var(--muted);
+max-width:900px;
+line-height:1.9;
+}
+.hero strong{color:var(--danger)}
+
+.cta{
+margin-top:70px;
+display:flex;
+gap:30px;
+justify-content:center;
+flex-wrap:wrap;
+}
+.cta a{
+padding:18px 50px;
+border:1px solid var(--line);
+color:#fff;
+text-decoration:none;
+font-size:.75rem;
+letter-spacing:5px;
+transition:.3s;
+}
+.cta a.primary{
+background:#fff;
+color:#000;
+font-weight:900;
+}
+.cta a:hover{
+transform:translateY(-7px);
+border-color:var(--danger);
+}
+
+/* ===== SECTIONS ===== */
+section{
+padding:190px 10vw;
+border-top:1px solid var(--line);
+}
+section h2{
+font-size:3.6rem;
+font-weight:900;
+letter-spacing:-3px;
+}
+section p{
+margin-top:34px;
+font-size:1.15rem;
+color:var(--muted);
+max-width:900px;
+line-height:2;
+}
+
+/* ===== STREAMERS ===== */
+.streamers{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:55px;
+margin-top:100px;
+}
+.streamer{
+background:#0b0b0b;
+border:1px solid var(--line);
+overflow:hidden;
+transition:.4s;
+}
+.streamer:hover{
+transform:translateY(-12px);
+border-color:var(--danger);
+}
+.streamer img{
+width:100%;
+height:300px;
+object-fit:cover;
+filter:grayscale(100%) brightness(.8);
+transition:.5s;
+}
+.streamer:hover img{
+filter:none;
+}
+.streamer div{
+padding:28px;
+}
+.streamer h3{
+font-size:1.15rem;
+letter-spacing:3px;
+}
+
+/* ===== RULES ===== */
+.rules{
+margin-top:70px;
+display:grid;
+gap:35px;
+}
+.rule{
+border-left:3px solid var(--danger);
+padding-left:32px;
+}
+
+/* ===== REVEAL ===== */
+.reveal{
+opacity:0;
+transform:translateY(70px);
+transition:1.2s ease;
+}
+.reveal.show{
+opacity:1;
+transform:none;
+}
+
+/* ===== FOOTER ===== */
+footer{
+padding:150px 8vw;
+font-size:.65rem;
+letter-spacing:4px;
+color:#666;
+text-align:center;
+border-top:1px solid var(--line);
+}
+
+/* ===== GLITCH TEXT ===== */
+@keyframes glitch{
+0%{transform:none}
+20%{transform:translateX(-1px)}
+40%{transform:translateX(1px)}
+60%{transform:translateX(-1px)}
+100%{transform:none}
+}
+.glitch{
+animation:glitch .14s;
+}
+</style>
+<script src="//code.jivosite.com/widget/EODdUgR84m" async></script>
+</head>
+
+<body>
+
+<!-- VIDEO -->
+<div class="video-bg">
+<video autoplay muted loop style="width:100vw;height:100vh;object-fit:cover">
+  <source src="background.mp4" type="video/mp4">
+</div>
+
+<div class="vignette"></div>
+<div class="noise"></div>
+<div class="scanlines"></div>
+
+<!-- AUDIO -->
+<audio id="music" loop>
+<source src="music2.mp3" type="audio/mpeg">
+</audio>
+<audio id="clock" loop>
+<source src="clock.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HERO -->
+<header class="hero">
+<div>
+<h1 id="title">CRONOS SMP</h1>
+<p>
+Um mundo onde <strong>suas escolhas não podem ser apagadas</strong>.<br>
+O tempo observa. O tempo cobra.
+</p>
+
+<div class="cta">
+<a href="#lore" class="primary">ENTRAR NO PROJETO</a>
+<a href="#streamers">OS OBSERVADOS</a>
+</div>
+</div>
+</header>
+
+<section id="lore" class="reveal">
+<h2>A LINHA DO TEMPO</h2>
+<p>
+Cronos é um mundo persistente.<br>
+Nada é resetado. Nenhuma decisão é esquecida.<br>
+Cada jogador altera a linha temporal.
+</p>
+</section>
+
+<section id="streamers" class="reveal">
+<h2>QUEM HABITA O MUNDO</h2>
+
+<div class="streamers">
+<div class="streamer">
+<img src="streamers/streamer1.jpg">
+<div><h3>STREAMER 01</h3></div>
+</div>
+<div class="streamer">
+<img src="streamers/streamer2.jpg">
+<div><h3>STREAMER 02</h3></div>
+</div>
+<div class="streamer">
+<img src="streamers/streamer3.jpg">
+<div><h3>STREAMER 03</h3></div>
+</div>
+</div>
+</section>
+
+<section class="reveal">
+<h2>REGRAS DO TEMPO</h2>
+<div class="rules">
+<div class="rule"><p>Nenhuma ação pode ser revertida.</p></div>
+<div class="rule"><p>O mundo reage às escolhas dos jogadores.</p></div>
+<div class="rule"><p>Consequências fazem parte da narrativa.</p></div>
+</div>
+</section>
+
+<section class="reveal">
+<h2>VOCÊ ACEITA?</h2>
+<p>
+Cronos não é para todos.<br>
+É para quem aceita viver com as próprias decisões.
+</p>
+
+<div class="cta">
+<a href="https://discord.gg/uUJecGSxFH" class="primary">ENTRAR NO DISCORD</a>
+</div>
+</section>
+
+<footer>
+© CRONOS SMP — O TEMPO OBSERVA
+</footer>
+
+<script>
+/* REVEAL */
+const obs=new IntersectionObserver(e=>{
+e.forEach(el=>{
+if(el.isIntersecting) el.target.classList.add("show")
+})
+},{threshold:.2});
+document.querySelectorAll(".reveal").forEach(el=>obs.observe(el));
+
+/* AUDIO */
+let started=false;
+document.addEventListener("click",()=>{
+if(started) return;
+started=true;
+music.volume=0.04;
+clock.volume=0.07;
+music.play();
+clock.play();
+});
+
+/* GLITCH */
+setInterval(()=>{
+if(Math.random()<0.14){
+const t=document.getElementById("title");
+t.classList.add("glitch");
+setTimeout(()=>t.classList.remove("glitch"),180);
+}
+},7500);
+</script>
+
+</body>
+</html>
